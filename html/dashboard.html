@@ -28,12 +28,15 @@
       <label for="goal">Goal</label>
       <select id="goal"><option>Sales</option><option>Awareness</option><option>Bookings</option><option>Followers</option></select>
       <label for="type">Create</label>
-      <select id="type">
-        <option value="Images and caption">Images and caption · 1 credit</option>
-        <option value="Voiceover">Voiceover · 1 credit</option>
-        <option value="Full post pack">Full post pack · 2 credits</option>
-        <option value="Short video">Short video · 10 credits</option>
-      </select>
+<select id="type">
+  <option value="Images and caption">Images and caption · 1 credit</option>
+  <option value="Voiceover">Voiceover · 1 credit</option>
+  <option value="Full post pack">Full post pack · 2 credits</option>
+  <option value="Video ad">Video ad · 4 credits</option>
+  <option value="Short video" disabled>AI motion video · coming soon</option>
+</select>
+<label for="voice">Voice</label>
+<select id="voice"><option value="">Default voice</option></select>
       <label for="platform">Platform</label>
       <select id="platform"><option>Instagram</option><option>TikTok</option><option>YouTube Shorts</option><option>Facebook</option><option>LinkedIn</option><option>X</option></select>
       <button class="btn" type="submit">Generate ad</button>
