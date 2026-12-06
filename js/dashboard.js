@@ -107,9 +107,23 @@ function card(d) {
   return item;
 }
 
+async function loadVoices() {
+  try {
+    const r = await fetch(API + "/voices", { headers: { Authorization: "Bearer " + (await user.getIdToken()) } });
+    const list = r.ok ? await r.json() : [];
+    list.forEach((v) => {
+      const o = document.createElement("option");
+      o.value = v.id;
+      o.textContent = v.name;
+      $("voice").appendChild(o);
+    });
+  } catch {}
+}
+
 onAuthStateChanged(auth, (u) => {
   if (!u) { location.href = "screen.html"; return; }
   user = u;
+    loadVoices();
 
   onSnapshot(doc(db, "users", u.uid), (s) => {
     const d = s.exists() ? s.data() : {};
@@ -141,6 +155,7 @@ $("f").onsubmit = async (e) => {
       goal: $("goal").value,
       type: $("type").value,
       platform: $("platform").value,
+            voiceId: $("voice").value,
       brand,
       status: "Queued",
       createdAt: serverTimestamp()
