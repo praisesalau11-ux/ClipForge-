@@ -10,7 +10,7 @@ admin.initializeApp({
 const db = admin.firestore();
 const bucket = admin.storage().bucket();
 
-const COST = { "Images and caption": 1, "Voiceover": 1, "Full post pack": 2, "Short video": 10 };
+ const COST = { "Images and caption": 1, "Voiceover": 1, "Full post pack": 2, "Video ad": 4, "Short video": 10 };
 const FREE_CREDITS = 20;
 
 const app = express();
@@ -27,6 +27,26 @@ app.get("/", (_, res) => res.send("ClipForge backend is running"));
 app.get("/models", async (_, res) => {
   try { res.json(await videoModels()); }
   catch (e) { res.status(500).json({ error: String(e.message) }); }
+});
+
+app.get("/voices", async (req, res) => {
+  try {
+    const token = (req.headers.authorization || "").replace("Bearer ", "");
+    await admin.auth().verifyIdToken(token);
+  } catch {
+    return res.status(401).json({ error: "Please log in again." });
+  }
+  try {
+    if (!process.env.ELEVENLABS_API_KEY) return res.json([]);
+    const r = await fetch("https://api.elevenlabs.io/v1/voices", {
+      headers: { "xi-api-key": process.env.ELEVENLABS_API_KEY }
+    });
+    if (!r.ok) return res.json([]);
+    const d = await r.json();
+    res.json((d.voices || []).slice(0, 30).map((v) => ({ id: v.voice_id, name: v.name })));
+  } catch {
+    res.json([]);
+  }
 });
 
 app.post("/generate", async (req, res) => {
