@@ -1,0 +1,435 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0b0714">
+
+  <title>Campaign Studio | ClipForge</title>
+
+  <script src="../js/theme.js"></script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="../css/index.css">
+  <link rel="stylesheet" href="../css/campaign-generator.css">
+</head>
+
+<body>
+
+<div class="studio-shell">
+
+  <aside class="studio-sidebar" id="sidebar">
+
+    <div class="sidebar-top">
+      <a href="dashboard.html" class="logo">Clip<span>Forge</span></a>
+
+      <button id="sidebarClose" class="sidebar-close" aria-label="Close menu">
+        &times;
+      </button>
+    </div>
+
+    <div class="sidebar-profile">
+      <div class="avatar" id="sideAvatar">C</div>
+
+      <div class="profile-info">
+        <strong id="sideName">Creator</strong>
+        <small id="sideEmail">Loading account...</small>
+      </div>
+    </div>
+
+    <nav class="sidebar-nav" aria-label="Main navigation">
+
+      <span class="nav-heading">WORKSPACE</span>
+
+      <a href="dashboard.html" class="nav-link">
+        <span>⌂</span> Dashboard
+      </a>
+
+      <a href="campaign-generator.html" class="nav-link active">
+        <span>✦</span> Campaign Studio
+      </a>
+
+      <a href="image-generator.html" class="nav-link">
+        <span>▧</span> Image Generator
+      </a>
+
+      <a href="video-generator.html" class="nav-link">
+        <span>▶</span> Video Generator
+      </a>
+
+      <a href="voice-generator.html" class="nav-link">
+        <span>♫</span> Voice Generator
+      </a>
+
+      <a href="content-writer.html" class="nav-link">
+        <span>✎</span> Content Writer
+      </a>
+
+      <span class="nav-heading">EDITING</span>
+
+      <a href="photo-editor.html" class="nav-link">
+        <span>▣</span> Photo Editor
+      </a>
+
+      <a href="video-editor.html" class="nav-link">
+        <span>▤</span> Video Editor
+      </a>
+
+      <a href="audio-editor.html" class="nav-link">
+        <span>◖</span> Audio Editor
+      </a>
+
+      <a href="content-repurposing.html" class="nav-link">
+        <span>⟳</span> Content Repurposing
+      </a>
+
+      <a href="thumbnail-studio.html" class="nav-link">
+        <span>▧</span> Thumbnail Studio
+      </a>
+
+      <span class="nav-heading">MANAGEMENT</span>
+
+      <a href="projects.html" class="nav-link">
+        <span>▣</span> Projects
+      </a>
+
+      <a href="content-planner.html" class="nav-link">
+        <span>▦</span> Content Planner
+      </a>
+
+      <a href="campaigns.html" class="nav-link">
+        <span>◈</span> Campaigns
+      </a>
+
+      <a href="creator-dna.html" class="nav-link">
+        <span>◎</span> Creator DNA
+      </a>
+
+      <a href="brand-kit.html" class="nav-link">
+        <span>◇</span> Brand Kit
+      </a>
+
+      <a href="analytics.html" class="nav-link">
+        <span>▥</span> Analytics
+      </a>
+
+      <span class="nav-heading">ACCOUNT</span>
+
+      <a href="wallet.html" class="nav-link">
+        <span>◉</span> Credit Wallet
+      </a>
+
+      <a href="profile.html" class="nav-link">
+        <span>♙</span> Profile
+      </a>
+
+      <a href="settings.html" class="nav-link">
+        <span>⚙</span> Settings
+      </a>
+
+    </nav>
+
+    <div class="sidebar-bottom">
+
+      <div class="credit-box">
+        <small>AVAILABLE CREDITS</small>
+        <strong id="sideCredits">0</strong>
+        <a href="wallet.html">Manage credits →</a>
+      </div>
+
+      <button id="logout" class="logout-button">
+        ↪ Log out
+      </button>
+
+    </div>
+
+  </aside>
+
+  <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+  <main class="studio-main">
+
+    <header class="topbar">
+
+      <div class="topbar-left">
+
+        <button id="menuToggle" class="menu-toggle"
+          aria-label="Open navigation"
+          aria-expanded="false"
+          aria-controls="sidebar">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+
+        <div>
+          <small>WORKSPACE / CAMPAIGN STUDIO</small>
+          <strong>Campaign Studio</strong>
+        </div>
+
+      </div>
+
+      <a href="wallet.html" class="credit-pill">
+        ✦ <strong id="topCredits">0</strong> credits
+      </a>
+
+    </header>
+
+    <div class="studio-content">
+
+      <section class="page-intro">
+
+        <div>
+          <span class="eyebrow">AI CAMPAIGN CREATION</span>
+
+          <h1>Create your next campaign.</h1>
+
+          <p>
+            Describe what you want to promote. ClipForge will
+            generate creative content for your selected platform.
+          </p>
+        </div>
+
+        <div class="studio-symbol">✦</div>
+
+      </section>
+
+      <div class="studio-layout">
+
+        <!-- CAMPAIGN FORM -->
+        <section class="form-panel">
+
+          <div class="panel-heading">
+            <div>
+              <span class="step-label">CAMPAIGN CONFIGURATION</span>
+              <h2>Campaign details</h2>
+            </div>
+
+            <span class="panel-icon">✦</span>
+          </div>
+
+          <form id="campaignForm">
+
+            <div class="form-group">
+
+              <label for="prompt">
+                What are you promoting?
+                <span class="required">*</span>
+              </label>
+
+              <textarea
+                id="prompt"
+                name="prompt"
+                maxlength="500"
+                rows="5"
+                required
+                placeholder="Describe your product, service, offer or campaign idea. Include important details such as benefits, audience and special offers."
+              ></textarea>
+
+              <div class="field-footer">
+                <small>Be specific for better results.</small>
+                <small id="characterCount">0 / 500</small>
+              </div>
+
+            </div>
+
+            <div class="form-group">
+
+              <label for="goal">Campaign objective</label>
+
+              <select id="goal" name="goal" required>
+                <option value="Sales">Increase sales</option>
+                <option value="Awareness">Build brand awareness</option>
+                <option value="Bookings">Get more bookings</option>
+                <option value="Followers">Grow followers</option>
+              </select>
+
+            </div>
+
+            <div class="form-group">
+
+              <label for="type">Content format</label>
+
+              <select id="type" name="type" required>
+                <option value="Images and caption">Image and caption</option>
+                <option value="Voiceover">Voiceover</option>
+                <option value="Full post pack">Full post pack</option>
+                <option value="Video ad">Video advertisement</option>
+              </select>
+
+              <small class="field-hint">
+                Generation charges are determined by the backend.
+                Your available credits are checked before generation.
+              </small>
+
+            </div>
+
+            <div class="form-group">
+
+              <label for="platform">Publishing platform</label>
+
+              <select id="platform" name="platform" required>
+                <option value="Instagram">Instagram</option>
+                <option value="TikTok">TikTok</option>
+                <option value="YouTube Shorts">YouTube Shorts</option>
+                <option value="Facebook">Facebook</option>
+                <option value="LinkedIn">LinkedIn</option>
+                <option value="X">X</option>
+              </select>
+
+            </div>
+
+            <div class="form-group">
+
+              <label for="voice">Voice selection</label>
+
+              <select id="voice" name="voiceId">
+                <option value="">Default voice</option>
+              </select>
+
+              <small class="field-hint" id="voiceMessage">
+                Loading available voices...
+              </small>
+
+            </div>
+
+            <div class="brand-summary" id="brandSummary">
+
+              <div class="brand-symbol">◇</div>
+
+              <div>
+                <strong id="brandName">Your brand</strong>
+                <small id="brandDescription">
+                  Your brand information will be used when available.
+                </small>
+              </div>
+
+              <a href="profile.html">Edit</a>
+
+            </div>
+
+            <div class="form-error" id="formError" role="alert"></div>
+
+            <button type="submit" id="generateButton" class="generate-button">
+              <span id="buttonText">✦ Generate campaign</span>
+              <span class="button-arrow">→</span>
+            </button>
+
+            <p class="form-disclaimer">
+              Submitting a campaign may consume credits.
+              Charges are handled by the ClipForge backend.
+            </p>
+
+          </form>
+
+        </section>
+
+        <!-- RIGHT SIDE -->
+        <aside class="studio-aside">
+
+          <section class="info-panel">
+
+            <span class="aside-icon">✦</span>
+
+            <h3>Campaign creation</h3>
+
+            <p>
+              Your campaign is saved to your account and processed
+              by the ClipForge generation backend.
+            </p>
+
+            <div class="process-list">
+
+              <div class="process-item">
+                <span>01</span>
+                <div>
+                  <strong>Describe</strong>
+                  <small>Explain your campaign idea.</small>
+                </div>
+              </div>
+
+              <div class="process-item">
+                <span>02</span>
+                <div>
+                  <strong>Configure</strong>
+                  <small>Choose your format and platform.</small>
+                </div>
+              </div>
+
+              <div class="process-item">
+                <span>03</span>
+                <div>
+                  <strong>Generate</strong>
+                  <small>Submit your campaign for processing.</small>
+                </div>
+              </div>
+
+              <div class="process-item">
+                <span>04</span>
+                <div>
+                  <strong>Review</strong>
+                  <small>View your generated results.</small>
+                </div>
+              </div>
+
+            </div>
+
+          </section>
+
+          <section class="balance-panel">
+
+            <small>YOUR CREDIT BALANCE</small>
+
+            <div class="balance-number">
+              <span>✦</span>
+              <strong id="balanceCredits">0</strong>
+            </div>
+
+            <p>Your current available credits.</p>
+
+            <a href="wallet.html">Open credit wallet →</a>
+
+          </section>
+
+        </aside>
+
+      </div>
+
+      <!-- RECENT CAMPAIGNS -->
+      <section class="recent-section">
+
+        <div class="recent-heading">
+          <div>
+            <span class="eyebrow">CAMPAIGN HISTORY</span>
+            <h2>Your recent campaigns</h2>
+            <p>Track the progress of your generated content.</p>
+          </div>
+
+          <a href="campaigns.html">View all →</a>
+        </div>
+
+        <div id="campaignList" class="campaign-list">
+          <div class="loading-state">Loading campaigns...</div>
+        </div>
+
+      </section>
+
+      <footer class="studio-footer">
+        <span>ClipForge Campaign Studio</span>
+        <span>Creative work, organised.</span>
+      </footer>
+
+    </div>
+
+  </main>
+
+</div>
+
+<script type="module" src="../js/campaign-generator.js"></script>
+
+</body>
+</html>

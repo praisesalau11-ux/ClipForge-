@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Create Account | ClipForge</title>
+
+  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="../css/index.css">
+  <link rel="stylesheet" href="../css/signup.css">
+</head>
+
+<body class="signup-page">
+
+  <main class="signup-container">
+
+    <div class="signup-card">
+
+      <a href="choice.html" class="back-link">← Back</a>
+
+      <div class="signup-heading">
+        <div class="logo-mark">C</div>
+        <span class="brand-name">CLIPFORGE</span>
+
+        <h1>Create your account</h1>
+        <p>Join ClipForge and build your creator workspace.</p>
+      </div>
+
+      <div class="progress-track">
+        <div class="progress-fill" id="progress"></div>
+      </div>
+
+      <form id="f">
+
+        <h3>Personal information</h3>
+
+        <label for="fullName">Full name</label>
+        <input id="fullName" type="text"
+          placeholder="Your full name"
+          autocomplete="name" required>
+
+        <label for="username">Username</label>
+        <input id="username" type="text"
+          placeholder="e.g. creator_01"
+          autocomplete="username"
+          minlength="3" maxlength="20" required>
+
+        <small class="field-hint" id="usernameHint">
+          3–20 characters. Letters, numbers, dots and underscores.
+        </small>
+
+        <label for="email">Email address</label>
+        <input id="email" type="email"
+          placeholder="you@example.com"
+          autocomplete="email" required>
+
+        <div class="two-columns">
+
+          <div>
+            <label for="dob">Date of birth</label>
+            <input id="dob" type="date" required>
+          </div>
+
+          <div>
+            <label for="age">Age</label>
+            <input id="age" readonly placeholder="Automatic">
+          </div>
+
+        </div>
+
+        <label for="gender">Gender</label>
+        <select id="gender" required>
+          <option value="">Select gender</option>
+          <option value="Female">Female</option>
+          <option value="Male">Male</option>
+          <option value="Other">Other</option>
+          <option value="Prefer not to say">Prefer not to say</option>
+        </select>
+
+        <h3 class="section-heading">Contact information</h3>
+
+        <label for="country">Country</label>
+        <select id="country" required>
+          <option value="">Select your country</option>
+        </select>
+
+        <label for="phone">Phone number</label>
+
+        <div class="phone-group">
+          <input id="dial" readonly placeholder="+00"
+            aria-label="International dial code">
+
+          <input id="phone" type="tel"
+            placeholder="Phone number"
+            autocomplete="tel-national" required>
+        </div>
+
+        <h3 class="section-heading">Account information</h3>
+
+        <label for="accountType">What best describes you?</label>
+        <select id="accountType" required>
+          <option value="">Select account type</option>
+          <option value="Content creator">Content creator</option>
+          <option value="Business owner">Business owner</option>
+          <option value="Marketer or agency">Marketer or agency</option>
+          <option value="Freelancer">Freelancer</option>
+        </select>
+
+        <label for="business">Business or brand name</label>
+        <input id="business" type="text"
+          placeholder="Optional"
+          autocomplete="organization">
+
+        <label for="website">Website or portfolio</label>
+        <input id="website" type="url"
+          placeholder="https://example.com">
+
+        <h3 class="section-heading">Secure your account</h3>
+
+        <label for="password">Password</label>
+
+        <div class="password-wrapper">
+          <input id="password" type="password"
+            minlength="8" required
+            autocomplete="new-password"
+            placeholder="Create a strong password">
+
+          <button type="button" class="toggle-password"
+            data-target="password">Show</button>
+        </div>
+
+        <div class="strength-track">
+          <div id="strengthBar"></div>
+        </div>
+
+        <small id="strengthText">Password strength</small>
+
+        <label for="confirmPassword">Confirm password</label>
+
+        <div class="password-wrapper">
+          <input id="confirmPassword" type="password"
+            minlength="8" required
+            autocomplete="new-password"
+            placeholder="Enter your password again">
+
+          <button type="button" class="toggle-password"
+            data-target="confirmPassword">Show</button>
+        </div>
+
+        <label class="terms-row">
+          <input id="terms" type="checkbox" required>
+          <span>
+            I agree to the
+            <a href="terms.html">Terms of Service</a>
+            and
+            <a href="privacy.html">Privacy Policy</a>.
+          </span>
+        </label>
+
+        <button class="create-account-btn" id="submitBtn" type="submit">
+          <span id="buttonText">Create my account</span>
+        </button>
+
+        <p id="msg" class="msg" role="alert"></p>
+
+      </form>
+
+      <p class="login-link">
+        Already have an account?
+        <a href="login.html">Log in</a>
+      </p>
+
+      <p class="security-note">
+        Your account information is protected.
+      </p>
+
+    </div>
+
+  </main>
+
+  <script type="module" src="../js/signup.js"></script>
+
+</body>
+</html>

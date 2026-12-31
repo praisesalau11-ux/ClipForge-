@@ -1,0 +1,499 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0b0714">
+
+  <title>Dashboard | ClipForge</title>
+
+  <script src="../js/theme.js"></script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="../css/index.css">
+  <link rel="stylesheet" href="../css/dashboard.css">
+</head>
+
+<body>
+
+<div class="dashboard-shell">
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar" id="sidebar">
+
+    <div class="sidebar-top">
+      <a href="dashboard.html" class="sidebar-logo">
+        Clip<span>Forge</span>
+      </a>
+
+      <button class="sidebar-close" id="sidebarClose" aria-label="Close navigation">
+        &times;
+      </button>
+    </div>
+
+    <div class="sidebar-profile">
+      <div class="profile-avatar" id="sideAvatar">C</div>
+      <div class="profile-details">
+        <strong id="sideName">Creator</strong>
+        <span id="sideEmail">Loading account...</span>
+      </div>
+    </div>
+
+    <nav class="sidebar-nav" aria-label="Main navigation">
+
+      <div class="nav-section">
+        <span class="nav-heading">WORKSPACE</span>
+
+        <a class="side-link active" href="dashboard.html">
+          <span class="side-icon">⌂</span>
+          <span>Dashboard</span>
+        </a>
+
+        <a class="side-link" href="campaign-generator.html">
+          <span class="side-icon">✦</span>
+          <span>Campaign Studio</span>
+        </a>
+
+        <a class="side-link" href="image-generator.html">
+          <span class="side-icon">▧</span>
+          <span>Image Generator</span>
+        </a>
+
+        <a class="side-link" href="video-generator.html">
+          <span class="side-icon">▶</span>
+          <span>Video Generator</span>
+        </a>
+
+        <a class="side-link" href="voice-generator.html">
+          <span class="side-icon">♫</span>
+          <span>Voice Generator</span>
+        </a>
+
+        <a class="side-link" href="content-writer.html">
+          <span class="side-icon">✎</span>
+          <span>Content Writer</span>
+        </a>
+      </div>
+
+      <div class="nav-section">
+        <span class="nav-heading">EDITING</span>
+
+        <a class="side-link" href="photo-editor.html">
+          <span class="side-icon">▣</span>
+          <span>Photo Editor</span>
+        </a>
+
+        <a class="side-link" href="video-editor.html">
+          <span class="side-icon">▤</span>
+          <span>Video Editor</span>
+        </a>
+
+        <a class="side-link" href="audio-editor.html">
+          <span class="side-icon">◖</span>
+          <span>Audio Editor</span>
+        </a>
+
+        <a class="side-link" href="content-repurposing.html">
+          <span class="side-icon">⟳</span>
+          <span>Content Repurposing</span>
+        </a>
+
+        <a class="side-link" href="thumbnail-studio.html">
+          <span class="side-icon">▧</span>
+          <span>Thumbnail Studio</span>
+        </a>
+      </div>
+
+      <div class="nav-section">
+        <span class="nav-heading">MANAGEMENT</span>
+
+        <a class="side-link" href="projects.html">
+          <span class="side-icon">▣</span>
+          <span>Projects</span>
+        </a>
+
+        <a class="side-link" href="content-planner.html">
+          <span class="side-icon">▦</span>
+          <span>Content Planner</span>
+        </a>
+
+        <a class="side-link" href="campaigns.html">
+          <span class="side-icon">◈</span>
+          <span>Campaigns</span>
+        </a>
+
+        <a class="side-link" href="creator-dna.html">
+          <span class="side-icon">◎</span>
+          <span>Creator DNA</span>
+        </a>
+
+        <a class="side-link" href="brand-kit.html">
+          <span class="side-icon">◇</span>
+          <span>Brand Kit</span>
+        </a>
+
+        <a class="side-link" href="analytics.html">
+          <span class="side-icon">▥</span>
+          <span>Analytics</span>
+        </a>
+      </div>
+
+      <div class="nav-section">
+        <span class="nav-heading">ACCOUNT</span>
+
+        <a class="side-link" href="wallet.html">
+          <span class="side-icon">◉</span>
+          <span>Credit Wallet</span>
+        </a>
+
+        <a class="side-link" href="profile.html">
+          <span class="side-icon">♙</span>
+          <span>Profile</span>
+        </a>
+
+        <a class="side-link" href="settings.html">
+          <span class="side-icon">⚙</span>
+          <span>Settings</span>
+        </a>
+      </div>
+
+    </nav>
+
+    <div class="sidebar-bottom">
+      <div class="sidebar-credit">
+        <span class="credit-small-label">YOUR BALANCE</span>
+        <strong id="sideCredits">0 credits</strong>
+        <a href="wallet.html">Manage credits →</a>
+      </div>
+
+      <button class="logout-button" id="logout">
+        <span>↪</span>
+        Log out
+      </button>
+    </div>
+
+  </aside>
+
+  <!-- MOBILE OVERLAY -->
+  <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+  <!-- MAIN AREA -->
+  <main class="main-area">
+
+    <header class="topbar">
+
+      <div class="topbar-left">
+        <button
+          class="menu-toggle"
+          id="menuToggle"
+          aria-label="Open navigation"
+          aria-expanded="false"
+          aria-controls="sidebar"
+        >
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+
+        <div>
+          <span class="topbar-label">WORKSPACE</span>
+          <p class="topbar-title">Dashboard</p>
+        </div>
+      </div>
+
+      <div class="topbar-right">
+        <a href="wallet.html" class="top-credit">
+          <span>✦</span>
+          <strong id="topCredits">0</strong>
+          <small>credits</small>
+        </a>
+
+        <a href="profile.html" class="top-avatar" id="topAvatar">C</a>
+      </div>
+
+    </header>
+
+    <div class="dashboard-content">
+
+      <!-- WELCOME -->
+      <section class="welcome-section">
+
+        <div>
+          <span class="eyebrow">YOUR CREATOR WORKSPACE</span>
+
+          <h1 id="hello">Welcome back.</h1>
+
+          <p>
+            Your creative workspace. Plan, create, edit and manage
+            your content from one place.
+          </p>
+        </div>
+
+        <a href="campaign-generator.html" class="primary-action">
+          <span>✦</span>
+          Create campaign
+        </a>
+
+      </section>
+
+      <!-- PROFILE NOTICE -->
+      <div class="profile-notice" id="banner" hidden>
+        <div class="notice-icon">!</div>
+
+        <div>
+          <strong>Complete your creator profile</strong>
+          <p>Add your brand information to improve your content results.</p>
+        </div>
+
+        <a href="profile.html">Complete profile →</a>
+      </div>
+
+      <!-- STATS -->
+      <section class="stats-grid">
+
+        <article class="stat-card">
+          <div class="stat-top">
+            <span>Available credits</span>
+            <span class="stat-icon purple">✦</span>
+          </div>
+
+          <strong id="statCredits">0</strong>
+          <small>Your current balance</small>
+        </article>
+
+        <article class="stat-card">
+          <div class="stat-top">
+            <span>Total campaigns</span>
+            <span class="stat-icon blue">◈</span>
+          </div>
+
+          <strong id="statCampaigns">0</strong>
+          <small>Latest 20 campaigns</small>
+        </article>
+
+        <article class="stat-card">
+          <div class="stat-top">
+            <span>Completed</span>
+            <span class="stat-icon green">✓</span>
+          </div>
+
+          <strong id="statCompleted">0</strong>
+          <small>Successful campaigns</small>
+        </article>
+
+        <article class="stat-card">
+          <div class="stat-top">
+            <span>Processing</span>
+            <span class="stat-icon orange">◷</span>
+          </div>
+
+          <strong id="statProcessing">0</strong>
+          <small>Queued or processing</small>
+        </article>
+
+      </section>
+
+      <!-- TOOLS -->
+      <section class="tools-section">
+
+        <div class="section-heading">
+          <div>
+            <span class="eyebrow">CREATE SOMETHING</span>
+            <h2>Your creative tools</h2>
+            <p>Choose a workspace to get started.</p>
+          </div>
+
+          <span class="tool-count">16 WORKSPACES</span>
+        </div>
+
+        <div class="tools-grid">
+
+          <a class="tool-card featured-tool" href="campaign-generator.html">
+            <div class="tool-card-top">
+              <span class="tool-icon">✦</span>
+              <span class="tool-arrow">↗</span>
+            </div>
+            <h3>Campaign Studio</h3>
+            <p>Create marketing campaigns and promotional content.</p>
+          </a>
+
+          <a class="tool-card" href="image-generator.html">
+            <div class="tool-card-top">
+              <span class="tool-icon">▧</span>
+              <span class="tool-arrow">↗</span>
+            </div>
+            <h3>Image Generator</h3>
+            <p>Create AI images from text prompts.</p>
+          </a>
+
+          <a class="tool-card" href="video-generator.html">
+            <div class="tool-card-top">
+              <span class="tool-icon">▶</span>
+              <span class="tool-arrow">↗</span>
+            </div>
+            <h3>Video Generator</h3>
+            <p>Turn creative ideas into video content.</p>
+          </a>
+
+          <a class="tool-card" href="voice-generator.html">
+            <div class="tool-card-top">
+              <span class="tool-icon">♫</span>
+              <span class="tool-arrow">↗</span>
+            </div>
+            <h3>Voice Studio</h3>
+            <p>Generate voiceovers and spoken content.</p>
+          </a>
+
+          <a class="tool-card" href="content-writer.html">
+            <div class="tool-card-top">
+              <span class="tool-icon">✎</span>
+              <span class="tool-arrow">↗</span>
+            </div>
+            <h3>Content Writer</h3>
+            <p>Write scripts, captions, hooks and headlines.</p>
+          </a>
+
+          <a class="tool-card" href="photo-editor.html">
+            <div class="tool-card-top">
+              <span class="tool-icon">▣</span>
+              <span class="tool-arrow">↗</span>
+            </div>
+            <h3>Photo Editor</h3>
+            <p>Edit and improve your images.</p>
+          </a>
+
+          <a class="tool-card" href="video-editor.html">
+            <div class="tool-card-top">
+              <span class="tool-icon">▤</span>
+              <span class="tool-arrow">↗</span>
+            </div>
+            <h3>Video Editor</h3>
+            <p>Work with your video files and clips.</p>
+          </a>
+
+          <a class="tool-card" href="audio-editor.html">
+            <div class="tool-card-top">
+              <span class="tool-icon">◖</span>
+              <span class="tool-arrow">↗</span>
+            </div>
+            <h3>Audio Editor</h3>
+            <p>Edit and manage audio files.</p>
+          </a>
+
+          <a class="tool-card" href="content-repurposing.html">
+            <div class="tool-card-top">
+              <span class="tool-icon">⟳</span>
+              <span class="tool-arrow">↗</span>
+            </div>
+            <h3>Content Repurposing</h3>
+            <p>Adapt content into different formats.</p>
+          </a>
+
+          <a class="tool-card" href="thumbnail-studio.html">
+            <div class="tool-card-top">
+              <span class="tool-icon">▧</span>
+              <span class="tool-arrow">↗</span>
+            </div>
+            <h3>Thumbnail Studio</h3>
+            <p>Work on thumbnails and video titles.</p>
+          </a>
+
+          <a class="tool-card" href="content-planner.html">
+            <div class="tool-card-top">
+              <span class="tool-icon">▦</span>
+              <span class="tool-arrow">↗</span>
+            </div>
+            <h3>Content Planner</h3>
+            <p>Organise your publishing schedule.</p>
+          </a>
+
+          <a class="tool-card" href="projects.html">
+            <div class="tool-card-top">
+              <span class="tool-icon">▣</span>
+              <span class="tool-arrow">↗</span>
+            </div>
+            <h3>Projects</h3>
+            <p>Organise your creative projects.</p>
+          </a>
+
+          <a class="tool-card" href="creator-dna.html">
+            <div class="tool-card-top">
+              <span class="tool-icon">◎</span>
+              <span class="tool-arrow">↗</span>
+            </div>
+            <h3>Creator DNA</h3>
+            <p>Define your audience, niche and style.</p>
+          </a>
+
+          <a class="tool-card" href="brand-kit.html">
+            <div class="tool-card-top">
+              <span class="tool-icon">◇</span>
+              <span class="tool-arrow">↗</span>
+            </div>
+            <h3>Brand Kit</h3>
+            <p>Manage your brand identity and assets.</p>
+          </a>
+
+          <a class="tool-card" href="campaigns.html">
+            <div class="tool-card-top">
+              <span class="tool-icon">◈</span>
+              <span class="tool-arrow">↗</span>
+            </div>
+            <h3>Campaign Management</h3>
+            <p>Review and manage your campaigns.</p>
+          </a>
+
+          <a class="tool-card" href="analytics.html">
+            <div class="tool-card-top">
+              <span class="tool-icon">▥</span>
+              <span class="tool-arrow">↗</span>
+            </div>
+            <h3>Analytics</h3>
+            <p>Review your content activity and results.</p>
+          </a>
+
+        </div>
+
+      </section>
+
+      <!-- RECENT CAMPAIGNS -->
+      <section class="recent-section">
+
+        <div class="section-heading recent-heading">
+          <div>
+            <span class="eyebrow">YOUR ACTIVITY</span>
+            <h2>Recent campaigns</h2>
+            <p>Your latest campaign activity.</p>
+          </div>
+
+          <a href="campaigns.html" class="text-link">
+            View campaigns →
+          </a>
+        </div>
+
+        <div class="campaign-list" id="list">
+          <div class="loading-state">Loading campaigns...</div>
+        </div>
+
+      </section>
+
+      <p class="dashboard-message" id="msg" role="status"></p>
+
+      <footer class="dashboard-footer">
+        <span>ClipForge</span>
+        <span>Your creative workspace.</span>
+      </footer>
+
+    </div>
+  </main>
+
+</div>
+
+<script type="module" src="../js/dashboard.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,259 @@
+
+.choice-page {
+  min-height: 100vh;
+  background:
+    radial-gradient(ellipse at 50% 35%,rgba(109,40,217,.15),transparent 45%),
+    #090711;
+}
+
+.choice-header {
+  height: 75px;
+  padding: 0 5%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid rgba(255,255,255,.07);
+  position: relative;
+  z-index: 5;
+}
+
+.choice-back {
+  font-size: 12px;
+  color: #a49bb5;
+  transition: color .2s;
+}
+
+.choice-back:hover {
+  color: white;
+}
+
+.choice-main {
+  min-height: calc(100vh - 75px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  padding: 55px 20px 35px;
+  position: relative;
+  overflow: hidden;
+}
+
+.choice-decoration {
+  position: absolute;
+  width: 270px;
+  height: 270px;
+  filter: blur(100px);
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+.decoration-one {
+  background: #7c3aed;
+  top: 15%;
+  left: -150px;
+  opacity: .18;
+}
+
+.decoration-two {
+  background: #d946ef;
+  right: -150px;
+  bottom: 10%;
+  opacity: .13;
+}
+
+.choice-card {
+  position: relative;
+  z-index: 2;
+  width: min(100%,460px);
+  padding: 42px 36px;
+  background: rgba(19,14,30,.94);
+  border: 1px solid rgba(167,139,250,.16);
+  border-radius: 19px;
+  box-shadow: 0 30px 100px rgba(0,0,0,.35);
+}
+
+.choice-logo {
+  width: 48px;
+  height: 48px;
+  display: grid;
+  place-items: center;
+  margin-bottom: 24px;
+  border-radius: 14px;
+  background: linear-gradient(135deg,#7c3aed,#d946ef);
+  color: white;
+  font-size: 23px;
+  box-shadow: 0 8px 30px rgba(139,92,246,.3);
+}
+
+.choice-card h1 {
+  margin-top: 12px;
+  font-family: "Space Grotesk",sans-serif;
+  font-size: 35px;
+  line-height: 1.2;
+  letter-spacing: -1.5px;
+}
+
+.choice-description {
+  color: #a49bb5;
+  font-size: 13px;
+  line-height: 1.8;
+  margin-top: 13px;
+}
+
+.choice-divider {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  margin: 32px 0 19px;
+}
+
+.choice-divider::before,
+.choice-divider::after {
+  content: "";
+  height: 1px;
+  background: rgba(255,255,255,.09);
+  flex: 1;
+}
+
+.choice-divider span {
+  font-size: 9px;
+  color: #93879f;
+  font-weight: 800;
+  letter-spacing: 1px;
+  white-space: nowrap;
+}
+
+.auth-option {
+  width: 100%;
+  min-height: 70px;
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  padding: 13px 15px;
+  border: 1px solid rgba(255,255,255,.1);
+  border-radius: 11px;
+  background: #1b1428;
+  color: white;
+  text-align: left;
+  cursor: pointer;
+  transition: .2s;
+  margin-top: 12px;
+}
+
+.auth-option:hover {
+  background: #241a36;
+  border-color: rgba(167,139,250,.55);
+  transform: translateY(-2px);
+}
+
+.google-icon,
+.email-icon {
+  width: 39px;
+  height: 39px;
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  background: #2a203a;
+  border-radius: 9px;
+}
+
+.email-icon {
+  color: #c4a5ff;
+  font-size: 21px;
+}
+
+.auth-option-text {
+  flex: 1;
+  min-width: 0;
+}
+
+.auth-option-text strong,
+.auth-option-text small {
+  display: block;
+}
+
+.auth-option-text strong {
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.auth-option-text small {
+  font-size: 10px;
+  color: #a49bb5;
+  margin-top: 4px;
+}
+
+.option-arrow {
+  color: #b99aff;
+  font-size: 18px;
+}
+
+.choice-message {
+  min-height: 0;
+  margin-top: 12px;
+  color: #fca5a5;
+  font-size: 11px;
+  overflow-wrap: anywhere;
+}
+
+.choice-message:empty {
+  display: none;
+}
+
+.choice-message.success {
+  color: #86efac;
+}
+
+.choice-bottom {
+  display: flex;
+  justify-content: center;
+  gap: 6px;
+  margin-top: 26px;
+  font-size: 11px;
+  color: #a49bb5;
+}
+
+.choice-bottom a {
+  color: #c4a5ff;
+  font-weight: 700;
+}
+
+.choice-terms {
+  text-align: center;
+  margin-top: 23px;
+  color: #746b80;
+  font-size: 9px;
+  line-height: 1.7;
+}
+
+.choice-footer {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  margin-top: 28px;
+  color: #8d829d;
+  font-size: 11px;
+}
+
+@media(max-width:520px) {
+  .choice-header {
+    height: 65px;
+  }
+
+  .choice-main {
+    min-height: calc(100vh - 65px);
+    padding: 35px 15px;
+  }
+
+  .choice-card {
+    padding: 32px 21px;
+  }
+
+  .choice-card h1 {
+    font-size: 30px;
+  }
+
+  .choice-divider {
+    margin-top: 25px;
+  }
+}

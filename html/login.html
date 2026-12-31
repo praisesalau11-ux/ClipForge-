@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Log in | ClipForge</title>
+
+  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="../css/index.css">
+  <link rel="stylesheet" href="../css/login.css">
+</head>
+
+<body class="login-page">
+
+  <main class="login-container">
+
+    <div class="login-card">
+
+      <a href="choice.html" class="back-link">← Back</a>
+
+      <div class="login-heading">
+        <div class="logo-mark">C</div>
+        <span class="brand-name">CLIPFORGE</span>
+
+        <h1>Welcome back</h1>
+        <p>Log in to continue building your creator workspace.</p>
+      </div>
+
+      <button class="google-btn" id="google" type="button">
+        <img src="https://www.gstatic.com/firebasejs/ui/2.0.0/images/auth/google.svg" alt="">
+        Continue with Google
+      </button>
+
+      <div class="separator">
+        <span>OR CONTINUE WITH EMAIL</span>
+      </div>
+
+      <form id="f">
+
+        <label for="email">Email address</label>
+
+        <input
+          id="email"
+          type="email"
+          placeholder="you@example.com"
+          autocomplete="email"
+          required
+        >
+
+        <label for="password">Password</label>
+
+        <div class="password-wrapper">
+
+          <input
+            id="password"
+            type="password"
+            placeholder="Enter your password"
+            autocomplete="current-password"
+            required
+          >
+
+          <button
+            type="button"
+            id="togglePassword"
+            class="toggle-password"
+          >Show</button>
+
+        </div>
+
+        <div class="forgot-row">
+          <button type="button" id="forgotPassword">
+            Forgot password?
+          </button>
+        </div>
+
+        <button class="login-submit" id="loginBtn" type="submit">
+          <span id="loginText">Log in</span>
+        </button>
+
+      </form>
+
+      <p id="msg" class="msg" role="alert"></p>
+
+      <p class="signup-link">
+        Don't have an account?
+        <a href="signup.html">Create account</a>
+      </p>
+
+      <p class="security-note">
+        Secure access powered by Firebase Authentication.
+      </p>
+
+    </div>
+
+  </main>
+
+  <script type="module" src="../js/login.js"></script>
+
+</body>
+</html>
