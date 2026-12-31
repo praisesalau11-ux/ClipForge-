@@ -1,4 +1,3 @@
-
 import { auth, db } from "../web/firebase.js";
 
 import {
@@ -93,6 +92,7 @@ function showError(message) {
 
   if (error) {
     error.textContent = message;
+    error.style.color = "";
   }
 }
 
@@ -234,6 +234,10 @@ async function loadVoices() {
   if (!select || !currentUser) return;
 
   try {
+    if (message) {
+      message.textContent = "Loading voices...";
+    }
+
     const token = await currentUser.getIdToken();
 
     const response = await fetch(`${API_URL}/voices`, {
@@ -252,28 +256,41 @@ async function loadVoices() {
     select.innerHTML = '<option value="">Default voice</option>';
 
     if (!Array.isArray(voices) || voices.length === 0) {
-      message.textContent = "No additional voices are available.";
+      if (message) {
+        message.textContent = "No additional voices are available.";
+      }
       return;
     }
 
+    let loaded = 0;
+
     voices.forEach(voice => {
-      if (!voice.voice_id || !voice.name) return;
+      const voiceId = voice.voice_id || voice.id;
+
+      if (!voiceId || !voice.name) return;
 
       const option = document.createElement("option");
 
-      option.value = voice.voice_id;
+      option.value = voiceId;
       option.textContent = voice.name;
 
       select.appendChild(option);
+      loaded++;
     });
 
-    message.textContent = "Choose a voice for your campaign.";
+    if (message) {
+      message.textContent = loaded
+        ? "Choose a voice for your campaign."
+        : "No usable voices were returned. Default voice is available.";
+    }
 
   } catch (error) {
     console.error("Voice loading error:", error);
 
-    message.textContent =
-      "Voice options could not be loaded. Default voice is available.";
+    if (message) {
+      message.textContent =
+        "Voice options could not be loaded. Default voice is available.";
+    }
   }
 }
 
@@ -298,6 +315,7 @@ function statusClass(status) {
   const value = String(status || "").toLowerCase();
 
   if ([
+    "done",
     "completed",
     "complete",
     "success",
@@ -330,7 +348,10 @@ function statusClass(status) {
 ------------------------------ */
 
 function renderCampaign(campaign) {
+  const outputs = campaign.outputs || {};
+
   const title =
+    outputs.headline ||
     campaign.headline ||
     campaign.prompt ||
     campaign.title ||
@@ -339,53 +360,106 @@ function renderCampaign(campaign) {
   const status = campaign.status || "Unknown";
 
   const image =
+    safeUrl(outputs.imageUrl) ||
     safeUrl(campaign.imageUrl) ||
     safeUrl(campaign.image);
 
   const video =
+    safeUrl(outputs.videoUrl) ||
     safeUrl(campaign.videoUrl) ||
     safeUrl(campaign.video);
 
   const audio =
+    safeUrl(outputs.audioUrl) ||
     safeUrl(campaign.audioUrl) ||
     safeUrl(campaign.audio);
 
-  const preview = image
-    ? `<img src="${escapeHTML(image)}" alt="Campaign image" loading="lazy">`
-    : video
-      ? "▶"
-      : audio
-        ? "♫"
-        : "✦";
+  const imageDownload = safeUrl(outputs.imageDl);
+  const videoDownload = safeUrl(outputs.videoDl);
+  const audioDownload = safeUrl(outputs.audioDl);
+
+  const caption = outputs.caption || campaign.caption || "";
+  const script = outputs.script || campaign.script || "";
+
+  let preview = `<div class="campaign-placeholder">✦</div>`;
+
+  if (image) {
+    preview = `
+      <img
+        src="${escapeHTML(image)}"
+        alt="Generated campaign image"
+        loading="lazy"
+      >
+    `;
+  } else if (video) {
+    preview = `
+      <video
+        controls
+        playsinline
+        preload="metadata"
+        src="${escapeHTML(video)}"
+      ></video>
+    `;
+  } else if (audio) {
+    preview = `
+      <div class="campaign-audio">
+        <span>♫ Generated voiceover</span>
+        <audio
+          controls
+          preload="metadata"
+          src="${escapeHTML(audio)}"
+        ></audio>
+      </div>
+    `;
+  }
 
   const actions = [];
 
   if (image) {
     actions.push(`
-      <a href="${escapeHTML(image)}"
+      <a
+        href="${escapeHTML(image)}"
         target="_blank"
-        rel="noopener noreferrer">
+        rel="noopener noreferrer"
+      >
         View image
       </a>
     `);
   }
 
-  if (video) {
+  if (imageDownload) {
     actions.push(`
-      <a href="${escapeHTML(video)}"
+      <a
+        href="${escapeHTML(imageDownload)}"
         target="_blank"
-        rel="noopener noreferrer">
-        View video
+        rel="noopener noreferrer"
+        download
+      >
+        Download image
       </a>
     `);
   }
 
-  if (audio) {
+  if (videoDownload) {
     actions.push(`
-      <a href="${escapeHTML(audio)}"
+      <a
+        href="${escapeHTML(videoDownload)}"
         target="_blank"
-        rel="noopener noreferrer">
-        Listen
+        rel="noopener noreferrer"
+      >
+        Download video
+      </a>
+    `);
+  }
+
+  if (audioDownload) {
+    actions.push(`
+      <a
+        href="${escapeHTML(audioDownload)}"
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        Download audio
       </a>
     `);
   }
@@ -412,8 +486,40 @@ function renderCampaign(campaign) {
       </span>
 
       ${
+        caption
+          ? `
+            <div class="campaign-content">
+              <strong>Caption</strong>
+              <p>${escapeHTML(caption)}</p>
+            </div>
+          `
+          : ""
+      }
+
+      ${
+        script
+          ? `
+            <div class="campaign-content">
+              <strong>Voiceover script</strong>
+              <p>${escapeHTML(script)}</p>
+            </div>
+          `
+          : ""
+      }
+
+      ${
         actions.length
           ? `<div class="campaign-footer">${actions.join("")}</div>`
+          : ""
+      }
+
+      ${
+        status.toLowerCase() === "done" && !image && !video && !audio
+          ? `
+            <p class="campaign-output-warning">
+              Generation completed, but no media URL was returned.
+            </p>
+          `
           : ""
       }
 
@@ -475,11 +581,15 @@ function listenToCampaigns(user) {
     error => {
       console.error("Campaign loading error:", error);
 
-      $("campaignList").innerHTML = `
-        <div class="empty-state">
-          Unable to load your campaigns.
-        </div>
-      `;
+      const list = $("campaignList");
+
+      if (list) {
+        list.innerHTML = `
+          <div class="empty-state">
+            Unable to load your campaigns.
+          </div>
+        `;
+      }
     }
   );
 }
@@ -538,10 +648,8 @@ async function createCampaign(event) {
   setGenerating(true);
 
   try {
-    // Refresh the signed-in user's authentication token.
     const token = await currentUser.getIdToken();
 
-    // Read the latest profile before creating the campaign.
     const profileSnapshot = await getDoc(
       doc(db, "users", currentUser.uid)
     );
@@ -556,7 +664,6 @@ async function createCampaign(event) {
       throw new Error("Your credit balance could not be verified.");
     }
 
-    // Save the campaign under the authenticated user's account.
     const campaignsRef = collection(
       db,
       "users",
@@ -585,7 +692,6 @@ async function createCampaign(event) {
       "Sending to generation service..."
     );
 
-    // Ask the backend to process the saved campaign.
     const response = await fetch(`${API_URL}/generate`, {
       method: "POST",
 
@@ -615,7 +721,6 @@ async function createCampaign(event) {
       );
     }
 
-    // The backend accepted the generation request.
     $("prompt").value = "";
     setText("characterCount", "0 / 500");
 
@@ -626,7 +731,6 @@ async function createCampaign(event) {
 
     $("formError").style.color = "#86efac";
 
-    // Scroll to the campaign history.
     $("campaignList")?.scrollIntoView({
       behavior: "smooth",
       block: "center"
